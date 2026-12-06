@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Home, Building2, Star, Mail, Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -17,19 +18,23 @@ const navLinks = [
 export function Header() {
   const [open, setOpen] = useState(false);
 
+  const path = usePathname();
+  const current = (href: string) => path === href || (href !== "/" && path.startsWith(href + "/"));
   return (
-    <header className="sticky top-0 z-50 bg-martha-cream/95 backdrop-blur border-b border-martha-sand pt-[env(safe-area-inset-top,0px)]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 py-3 sm:py-4 flex items-center justify-between gap-3 min-h-[3.25rem]">
+    <>
+    <header className="public-header sticky top-0 z-50 bg-martha-cream/95 backdrop-blur border-b border-martha-sand pt-[env(safe-area-inset-top,0px)]">
+      <div className="mp-topbar"><a href="tel:+254732868220">+254 732 868220</a><span>Real estate in Kenya · <Link href="/contact">Contact us</Link></span></div>
+      <div className="mp-nav-row max-w-6xl mx-auto px-4 sm:px-5 md:px-8 py-3 sm:py-4 flex items-center justify-between gap-3 min-h-[3.25rem]">
         <Link
           href="/"
           className="flex min-w-0 shrink-0 items-center gap-2 touch-manipulation"
           onClick={() => setOpen(false)}
         >
           <Image
-            src="https://res.cloudinary.com/dyfnobo9r/image/upload/v1773632695/Realtor_Martha_Logo_Final.Black_n1rad7.png"
+            src="/figma/logo.png"
             alt="Realtor Martha"
             width={140}
-            height={44}
+            height={62}
             className="h-8 w-auto max-h-9 sm:h-9"
             priority
           />
@@ -39,6 +44,7 @@ export function Header() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
+              aria-current={current(link.href) ? "page" : undefined}
               href={link.href}
               className="text-sm font-medium text-martha-charcoal hover:text-martha-warm transition-colors"
             >
@@ -47,12 +53,13 @@ export function Header() {
           ))}
           <Link
             href="/booking"
-            className="ml-2 px-4 py-2 bg-martha-black text-martha-cream text-sm font-medium rounded hover:bg-martha-charcoal transition-colors"
+            className="mp-button mp-desktop-book"
           >
-            Book a viewing
+            Book a viewing →
           </Link>
         </nav>
 
+        <Link href="/booking" className="mp-button mp-mobile-book">Book a viewing →</Link>
         <button
           type="button"
           aria-expanded={open}
@@ -81,6 +88,7 @@ export function Header() {
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
+              aria-current={current(link.href) ? "page" : undefined}
                   href={link.href}
                   className="text-martha-charcoal hover:text-martha-warm font-medium py-3 px-1 min-h-[44px] flex items-center rounded-lg active:bg-martha-sand/60 touch-manipulation"
                   onClick={() => setOpen(false)}
@@ -100,5 +108,12 @@ export function Header() {
         )}
       </AnimatePresence>
     </header>
+    <nav className="public-dock" aria-label="Quick navigation">
+      {[[navLinks[0], Home], [navLinks[1], Building2], [navLinks[2], Star], [navLinks[4], Mail]].map((entry) => {
+        const [link, Icon] = entry as [typeof navLinks[number], typeof Home];
+        return <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={current(link.href) ? "page" : undefined}><Icon size={20} />{link.label}</Link>;
+      })}
+    </nav>
+    </>
   );
 }

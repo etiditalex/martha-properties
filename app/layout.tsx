@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ConditionalLayout } from "@/components/ConditionalLayout";
 import { JsonLd } from "@/components/JsonLd";
 import { LOGO_URL } from "@/lib/site";
 import { HOME_DESCRIPTION, HOME_TITLE, LOGO_SHARE_IMAGE, SITE_URL, siteGraph } from "@/lib/seo";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
   variable: "--font-geist-sans",
 });
 

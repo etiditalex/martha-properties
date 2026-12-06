@@ -11,11 +11,11 @@ export function Footer() {
           <div>
             <Link href="/" className="inline-block">
               <Image
-                src={LOGO_URL}
+                src="/figma/logo.png"
                 alt="Martha Properties"
                 width={120}
-                height={38}
-                className="h-8 w-auto brightness-0 invert opacity-95"
+                height={53}
+                className="mp-footer-logo"
               />
             </Link>
             <p className="mt-4 text-sm text-martha-cream/80 max-w-xs">

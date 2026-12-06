@@ -1,17 +1,11 @@
-"use client";
-
-import { AboutHero } from "@/components/AboutHero";
-import { CoreValuesSection } from "@/components/CoreValuesSection";
-import { MissionVisionSection } from "@/components/MissionVisionSection";
-
-export default function AboutPage() {
-  return (
-    <div>
-      <AboutHero />
-
-      <MissionVisionSection />
-
-      <CoreValuesSection />
-    </div>
-  );
-}
+import Image from "next/image";
+import {PageTitle,Banner} from "@/components/PublicDesign";
+const values=[["Integrity","Honesty and strong moral principles in every transaction."],["Excellence","High standards across customer service and property management."],["Customer focus","Prioritising client needs and real estate goals."],["Innovation","Embracing technology and new approaches to enhance the experience."],["Community","Responsible practices and positive contributions to the communities we serve."]];
+export default function AboutPage(){return <>
+<PageTitle page="About us" title="About Realtor Martha" subtitle="Property guidance built on integrity, professionalism and care."/>
+<div className="mp-container mp-page-stack">
+<section className="mp-founder mp-about-founder"><div className="mp-founder-photo"><Image src="/figma/founder.jpg" alt="Martha Jael, founder and real estate consultant" fill sizes="(min-width:768px) 35vw,100vw" className="object-cover"/></div><div className="mp-founder-copy"><p className="mp-kicker">Founder & real estate consultant</p><h2>Meet Martha Jael</h2><p>Martha Jael is a client-focused real estate professional with over six years of experience in residential sales, rentals, investment advisory and property management.</p><p className="mp-muted">Built on integrity, professionalism and innovation, Martha Properties offers personalised guidance for first-time buyers, investors, landlords and sellers.</p></div></section>
+<section className="mp-mission"><article><h2>Our mission</h2><p>To provide exceptional real estate services that exceed client expectations and to become a trusted industry leader known for excellence, innovation, and outstanding results.</p></article><article><h2>Our vision</h2><p>To set the standard for professionalism and client satisfaction in the real estate industry by building lasting relationships and delivering consistent value.</p></article></section>
+<section><h2 className="mp-heading">Our core values</h2><div className="mp-values-grid">{values.map(([title,copy],i)=><article key={title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
+<Banner title="Start your story here" href="/booking" label="Book a viewing"/>
+</div></>}
